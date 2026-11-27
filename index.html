@@ -18,17 +18,15 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body { min-height: 100%; }
         body { font-family: 'Nunito', system-ui, sans-serif; color: var(--text); line-height: 1.6; background: var(--meadow-dark); }
-        .bg { position: fixed; inset: 0; z-index: -1; background: url("criancas-fundo.jpg") center top / cover no-repeat, #f7c99a; }
-        .bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, transparent 55%, rgba(30,60,30,.35) 100%); }
-        .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 24px 20px 40px; text-align: center; }
-        .headline { background: rgba(255,255,255,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 28px; padding: 22px 30px 24px; max-width: 620px; box-shadow: 0 14px 40px rgba(0,0,0,.18); animation: subir .9s ease-out both; }
-        h1 { font-size: clamp(1.9rem,5vw,2.8rem); font-weight: 900; line-height: 1.15; color: var(--orange); }
-        .subtitle { margin-top: 8px; font-size: clamp(1.1rem,2.8vw,1.4rem); font-weight: 700; }
-        .btn-doar { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; text-decoration: none; font-weight: 800; font-size: 1.05rem; padding: 12px 28px; border-radius: 50px; box-shadow: 0 6px 18px rgba(232,122,20,.35); transition: .2s; }
+        /* A imagem é exibida inteira, sem o corte causado por background-size: cover. */
+        .bg { position: fixed; inset: 0; z-index: -1; background: #f7c99a url("criancas-fundo.jpg") center top / 100% auto no-repeat; }
+        .hero { min-height: 100svh; }
+        .btn-doar { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--orange); color: #fff; text-decoration: none; font-weight: 900; font-size: 1.08rem; padding: 14px 32px; border-radius: 50px; box-shadow: 0 6px 18px rgba(232,122,20,.35); transition: .2s; }
         .btn-doar:hover { background: var(--orange-dark); transform: translateY(-2px); }
         .btn-doar svg { animation: pular 1.6s ease-in-out infinite; }
-        .donate { padding: 20px 20px 60px; display: flex; justify-content: center; }
-        .donation-card { width: 100%; max-width: 520px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 28px; padding: 34px 26px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.25); }
+        .donate-cta { display: flex; justify-content: center; padding: 24px 20px 0; }
+        .donate { padding: 14px 20px 60px; display: flex; justify-content: center; }
+        .donation-card { width: 100%; max-width: 520px; margin-left: auto; margin-right: auto; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 28px; padding: 34px 26px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.25); }
         .donation-card h2 { font-size: 1.6rem; font-weight: 900; }
         .qr-wrapper { background: #fff; padding: 10px; border: 3px dashed var(--orange); border-radius: 18px; display: inline-block; margin: 16px 0 18px; }
         .qr-wrapper img { width: 150px; height: 150px; display: block; }
@@ -55,17 +53,19 @@
         .share-status { margin: 12px 0; color: var(--muted); font-weight: 700; text-align: center; }
         .share-modal-card .btn-copy { max-width: 100%; min-height: 52px; font-size: 1.1rem; }
         .share-modal-card .btn-copy[hidden] { display: none; }
-        footer { text-align: center; padding: 0 20px 30px; color: #fff; font-size: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+        footer { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 28px 20px 30px; color: #fff; font-size: .9rem; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+        footer .btn-doar { text-shadow: none; }
         @keyframes subir { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
         @keyframes pular { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
-        @media (max-aspect-ratio: 1/1) { .bg { background: url("criancas-fundo.jpg") center top / 100% auto no-repeat, linear-gradient(to bottom,#f7c99a 0%,var(--meadow) 45%,var(--meadow-dark) 100%); } .hero { min-height: auto; padding-top: calc(85.4vw - 40px); } }
-        @media (max-width: 480px) { .headline { padding: 18px 20px 20px; } .qr-wrapper img { width: 130px; height: 130px; } .share-actions { flex-direction: column; } .share-actions .btn-copy { width: 100%; max-width: 320px; } .share-modal-card { padding: 24px 18px; } }
-        @media (prefers-reduced-motion: reduce) { .headline, .btn-doar svg { animation: none; } }
+        @media (max-width: 480px) { .qr-wrapper img { width: 130px; height: 130px; } .share-actions { flex-direction: column; } .share-actions .btn-copy { width: 100%; max-width: 320px; } .share-modal-card { padding: 24px 18px; } footer { padding-top: 24px; } }
+        @media (min-width: 1200px) { .bg { background-size: min(100%, 1600px) auto; background-color: #f7c99a; } }
+        @media (prefers-reduced-motion: reduce) { .btn-doar svg { animation: none; } }
     </style>
 </head>
 <body>
     <div class="bg" role="img" aria-label="Ilustração de crianças diversas rindo e brincando no vale, com a logo do Instituto CEIFA"></div>
-    <section class="hero"><div class="headline"><h1>Doações Gotas do Vale</h1><p class="subtitle">Faça você também parte dessa missão.</p><a class="btn-doar" href="#doar">Quero doar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div></section>
+    <section class="hero" aria-label="Imagem de apresentação da campanha"></section>
+    <div class="donate-cta"><a class="btn-doar" href="#doar">Quero doar <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a></div>
     <section class="donate" id="doar"><div class="donation-card">
         <h2>Contribua via Pix</h2><div class="qr-wrapper"><img src="qrcode-pix.jpeg" alt="QR Code Pix Instituto CEIFA" width="150" height="150"></div>
         <span class="pix-label">Pix copia e cola</span><div class="pix-box" id="pixCode">00020126460014br.gov.bcb.pix0124institutoceifa@gmail.com5204000053039865802BR5915INSTITUTO_CEIFA6006Itinga610939610-00062150511GotasdoVale63042FE3</div>
@@ -88,7 +88,9 @@
             <button class="btn-copy" id="instagramOkButton" type="button" onclick="confirmarCompartilhamentoInstagram()" hidden disabled>OK</button>
         </div>
     </div>
-    <footer><p><strong>Instituto CEIFA</strong> — Plantando Cristo, colhendo vidas.</p></footer>
+    <footer>
+        <p><strong>Instituto CEIFA</strong> — Plantando Cristo, colhendo vidas.</p>
+    </footer>
     <script>
         const urlPagina = "https://institutoceifa.github.io/Gotas-do-Vale/";
         const urlImagem = new URL("criancas-fundo.jpg", window.location.href).href;
