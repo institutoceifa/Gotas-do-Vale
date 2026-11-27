@@ -8,9 +8,18 @@
     <meta name="description" content="Doações Gotas do Vale — Faça você também parte dessa missão. Contribua via Pix com o Instituto CEIFA.">
     <meta property="og:title" content="Doações Gotas do Vale">
     <meta property="og:description" content="Faça você também parte dessa missão.">
-    <meta property="og:url" content="https://cleidsonsferreira-maker.github.io/Gotas-dos-Vale/">
-    <meta property="og:image" content="https://cleidsonsferreira-maker.github.io/Gotas-dos-Vale/criancas-fundo.jpg">
+    <meta property="og:url" content="https://institutoceifa.github.io/Gotas-do-Vale/">
+    <meta property="og:image" content="https://institutoceifa.github.io/Gotas-do-Vale/criancas-fundo.jpg">
     <meta name="theme-color" content="#f7c99a">
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXB3SXQG15"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PXB3SXQG15');
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,16 +34,9 @@
             --green: #16a34a;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            min-height: 100%;
-            scroll-behavior: smooth;
-        }
+        html { min-height: 100%; scroll-behavior: smooth; }
 
         body {
             min-height: 100vh;
@@ -62,7 +64,6 @@
             flex: 0 0 auto;
         }
 
-        /* Imagem fixa no fundo */
         .campaign-poster {
             position: fixed;
             z-index: 0;
@@ -113,9 +114,7 @@
             transform: translateY(-2px);
         }
 
-        .btn-doar svg {
-            animation: pular 1.6s ease-in-out infinite;
-        }
+        .btn-doar svg { animation: pular 1.6s ease-in-out infinite; }
 
         .donate {
             position: relative;
@@ -127,13 +126,8 @@
             scroll-margin-top: 18px;
         }
 
-        .donate.is-visible {
-            display: flex;
-        }
-
-        .donate[hidden] {
-            display: none !important;
-        }
+        .donate.is-visible { display: flex; }
+        .donate[hidden] { display: none !important; }
 
         .donation-card {
             width: 100%;
@@ -217,14 +211,8 @@
             transform: translateY(-2px);
         }
 
-        .btn-copy:disabled {
-            opacity: .65;
-            cursor: wait;
-        }
-
-        .btn-copy.copied {
-            background: var(--green);
-        }
+        .btn-copy:disabled { opacity: .65; cursor: wait; }
+        .btn-copy.copied { background: var(--green); }
 
         .share-section {
             margin-top: 20px;
@@ -262,9 +250,7 @@
             background: rgba(0,0,0,.68);
         }
 
-        .share-modal.is-open {
-            display: flex;
-        }
+        .share-modal.is-open { display: flex; }
 
         .share-modal-card {
             width: 100%;
@@ -355,9 +341,7 @@
             font-size: 1.1rem;
         }
 
-        .share-modal-card .btn-copy[hidden] {
-            display: none;
-        }
+        .share-modal-card .btn-copy[hidden] { display: none; }
 
         footer {
             text-align: center;
@@ -372,64 +356,29 @@
         }
 
         @media (max-width: 600px) {
-            .pagina-campanha {
-                padding: 0 8px 22px;
-            }
-
-            .hero {
-                width: calc(100vw - 16px);
-                max-height: none;
-            }
-
-            .campaign-poster {
-                width: calc(100vw - 16px);
-                max-height: none;
-            }
-
-            .donate-cta {
-                padding-top: 14px;
-            }
-
-            .qr-wrapper img {
-                width: 130px;
-                height: 130px;
-            }
-
-            .share-actions {
-                flex-direction: column;
-            }
-
-            .share-actions .btn-copy {
-                width: 100%;
-                max-width: 320px;
-            }
-
-            .share-modal-card {
-                padding: 24px 18px;
-            }
+            .pagina-campanha { padding: 0 8px 22px; }
+            .hero { width: calc(100vw - 16px); max-height: none; }
+            .campaign-poster { width: calc(100vw - 16px); max-height: none; }
+            .donate-cta { padding-top: 14px; }
+            .qr-wrapper img { width: 130px; height: 130px; }
+            .share-actions { flex-direction: column; }
+            .share-actions .btn-copy { width: 100%; max-width: 320px; }
+            .share-modal-card { padding: 24px 18px; }
         }
 
         @media (min-width: 601px) {
-            .pagina-campanha {
-                padding-top: 12px;
-            }
-
-            .campaign-poster {
-                max-width: min(100%, 760px);
-            }
+            .pagina-campanha { padding-top: 12px; }
+            .campaign-poster { max-width: min(100%, 760px); }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .btn-doar svg {
-                animation: none;
-            }
+            .btn-doar svg { animation: none; }
         }
     </style>
 </head>
 
 <body>
     <main class="pagina-campanha">
-
         <section class="hero" aria-label="Campanha de arrecadação de kits">
             <img class="campaign-poster" src="criancas-fundo.jpg" alt="Campanha Kits Crianças e Adolescentes do Vale do Jequitinhonha. Meta de 700 kits, com valores e itens das doações.">
         </section>
@@ -461,6 +410,7 @@
 
                 <div class="share-section">
                     <h3>Compartilhe</h3>
+
                     <div class="share-actions">
                         <button class="btn-copy" id="whatsappShareBtn" type="button" onclick="compartilharWhatsApp()" disabled>WhatsApp</button>
                         <button class="btn-copy" type="button" onclick="prepararCompartilhamentoInstagram()">Instagram</button>
@@ -469,42 +419,63 @@
             </div>
         </section>
 
+        <div class="share-modal" id="instagramModal" role="dialog" aria-modal="true" aria-labelledby="instagramModalTitle" aria-describedby="instagramModalMessage">
+            <div class="share-modal-card">
+                <h2 id="instagramModalTitle">Leia as 3 instruções antes de continuar</h2>
+
+                <p class="share-intro">ATENÇÃO: siga cada passo na ordem para compartilhar corretamente.</p>
+
+                <div id="instagramModalMessage" class="share-instructions" aria-live="polite">
+                    <ol class="share-steps">
+                        <li>Toque em <strong>OK</strong> e escolha <strong>Instagram</strong>.</li>
+                        <li>Quando o Instagram abrir, escolha <strong>Story</strong>.</li>
+                        <li>Na legenda, <strong>cole o link</strong> que já foi copiado.</li>
+                    </ol>
+                </div>
+
+                <p id="instagramWaitMessage" class="share-status" role="status" aria-live="polite">Leia as instruções. O botão OK aparecerá em 5 segundos.</p>
+
+                <button class="btn-copy" id="instagramOkButton" type="button" onclick="confirmarCompartilhamentoInstagram()" hidden disabled>OK</button>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Instituto CEIFA</strong> — Plantando Cristo, colhendo vidas.</p>
+        </footer>
     </main>
 
-    <div class="share-modal" id="instagramModal" role="dialog" aria-modal="true" aria-labelledby="instagramModalTitle" aria-describedby="instagramModalMessage">
-        <div class="share-modal-card">
-            <h2 id="instagramModalTitle">Leia as 3 instruções antes de continuar</h2>
-
-            <p class="share-intro">ATENÇÃO: siga cada passo na ordem para compartilhar corretamente.</p>
-
-            <div id="instagramModalMessage" class="share-instructions" aria-live="polite">
-                <ol class="share-steps">
-                    <li>Toque em <strong>OK</strong> e escolha <strong>Instagram</strong>.</li>
-                    <li>Quando o Instagram abrir, escolha <strong>Story</strong>.</li>
-                    <li>Na legenda, <strong>cole o link</strong> que já foi copiado.</li>
-                </ol>
-            </div>
-
-            <p id="instagramWaitMessage" class="share-status" role="status" aria-live="polite">Leia as instruções. O botão OK aparecerá em 5 segundos.</p>
-
-            <button class="btn-copy" id="instagramOkButton" type="button" onclick="confirmarCompartilhamentoInstagram()" hidden disabled>OK</button>
-        </div>
-    </div>
-
-    <footer>
-        <p><strong>Instituto CEIFA</strong> — Plantando Cristo, colhendo vidas.</p>
-    </footer>
-
     <script>
+        // Envia eventos personalizados ao Google Analytics 4.
+        function registrarEvento(nomeEvento, parametros = {}) {
+            if (typeof window.gtag === "function") {
+                window.gtag("event", nomeEvento, parametros);
+            }
+        }
+
         const showDonationBtn = document.getElementById("showDonationBtn");
         const donationSection = document.getElementById("doar");
 
         showDonationBtn.addEventListener("click", () => {
+            registrarEvento("click_quero_doar", {
+                event_category: "doacao",
+                event_label: "Botao Quero doar"
+            });
+
+            registrarEvento("pix_section_open", {
+                event_category: "doacao",
+                event_label: "Area Pix aberta"
+            });
+
             donationSection.hidden = false;
             donationSection.classList.add("is-visible");
+
             showDonationBtn.setAttribute("aria-expanded", "true");
             document.getElementById("donateButtonLabel").textContent = "Faça sua doação";
-            donationSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+            donationSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
         });
 
         const urlPagina = "https://institutoceifa.github.io/Gotas-do-Vale/";
@@ -520,7 +491,9 @@
                 if (!resposta.ok) throw new Error("Não foi possível carregar a imagem.");
                 return resposta.blob();
             })
-            .then((imagem) => new File([imagem], "criancas-fundo.jpg", { type: imagem.type || "image/jpeg" }))
+            .then((imagem) => new File([imagem], "criancas-fundo.jpg", {
+                type: imagem.type || "image/jpeg"
+            }))
             .then((arquivo) => {
                 arquivoImagemParaCompartilhar = arquivo;
                 document.getElementById("whatsappShareBtn").disabled = false;
@@ -531,6 +504,7 @@
 
         function marcarCopiado() {
             const botao = document.getElementById("copyBtn");
+
             document.getElementById("btnText").innerText = "Código Pix Copiado!";
             botao.classList.add("copied");
 
@@ -542,31 +516,44 @@
 
         function copiaAlternativa(texto) {
             const areaTexto = document.createElement("textarea");
+
             areaTexto.value = texto;
             areaTexto.setAttribute("readonly", "");
             areaTexto.style.position = "fixed";
             areaTexto.style.opacity = "0";
+
             document.body.appendChild(areaTexto);
             areaTexto.select();
             areaTexto.setSelectionRange(0, texto.length);
+
             const copiou = document.execCommand("copy");
             document.body.removeChild(areaTexto);
+
             return copiou;
         }
 
         function copiarPix() {
             const codigoPix = document.getElementById("pixCode").innerText.trim();
 
+            const concluirCopia = (sucesso) => {
+                if (sucesso) {
+                    marcarCopiado();
+
+                    registrarEvento("pix_copy", {
+                        event_category: "doacao",
+                        event_label: "Codigo Pix copiado"
+                    });
+                } else {
+                    alert("Não foi possível copiar o código Pix. Selecione o código e copie manualmente.");
+                }
+            };
+
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(codigoPix)
-                    .then(marcarCopiado)
-                    .catch(() => {
-                        copiaAlternativa(codigoPix);
-                        marcarCopiado();
-                    });
+                    .then(() => concluirCopia(true))
+                    .catch(() => concluirCopia(copiaAlternativa(codigoPix)));
             } else {
-                copiaAlternativa(codigoPix);
-                marcarCopiado();
+                concluirCopia(copiaAlternativa(codigoPix));
             }
         }
 
@@ -582,7 +569,17 @@
         }
 
         function compartilharWhatsApp() {
-            if (arquivoImagemParaCompartilhar && navigator.share && navigator.canShare && navigator.canShare({ files: [arquivoImagemParaCompartilhar] })) {
+            registrarEvento("whatsapp_share", {
+                event_category: "compartilhamento",
+                event_label: "Clique para compartilhar pelo WhatsApp"
+            });
+
+            if (
+                arquivoImagemParaCompartilhar &&
+                navigator.share &&
+                navigator.canShare &&
+                navigator.canShare({ files: [arquivoImagemParaCompartilhar] })
+            ) {
                 navigator.share({
                     files: [arquivoImagemParaCompartilhar],
                     text: urlPagina,
@@ -592,6 +589,7 @@
                         alert("Não foi possível abrir o compartilhamento. Tente novamente ou use um navegador compatível.");
                     }
                 });
+
                 return;
             }
 
@@ -604,14 +602,21 @@
             if (!preparacaoInstagramConcluida || !tempoDeLeituraConcluido) return;
 
             const botao = document.getElementById("instagramOkButton");
+
             botao.hidden = false;
             botao.disabled = false;
 
             document.getElementById("instagramWaitMessage").textContent = "Pronto! Toque em OK para continuar.";
+
             botao.focus();
         }
 
         async function prepararCompartilhamentoInstagram() {
+            registrarEvento("instagram_share", {
+                event_category: "compartilhamento",
+                event_label: "Clique para compartilhar pelo Instagram"
+            });
+
             const modal = document.getElementById("instagramModal");
             const mensagem = document.getElementById("instagramModalMessage");
             const botaoOk = document.getElementById("instagramOkButton");
@@ -621,6 +626,7 @@
             botaoOk.disabled = true;
 
             aviso.textContent = "Leia as 3 instruções com atenção. O botão OK aparecerá em 5 segundos.";
+
             mensagem.innerHTML = '<div class="share-status">Preparando a imagem para compartilhar...</div>';
 
             modal.classList.add("is-open");
@@ -646,9 +652,16 @@
                 if (!resposta.ok) throw new Error("Falha ao carregar imagem");
 
                 const imagem = await resposta.blob();
-                const arquivo = new File([imagem], "criancas-fundo.jpg", { type: imagem.type || "image/jpeg" });
 
-                if (!navigator.share || !navigator.canShare || !navigator.canShare({ files: [arquivo] })) {
+                const arquivo = new File([imagem], "criancas-fundo.jpg", {
+                    type: imagem.type || "image/jpeg"
+                });
+
+                if (
+                    !navigator.share ||
+                    !navigator.canShare ||
+                    !navigator.canShare({ files: [arquivo] })
+                ) {
                     throw new Error("Compartilhamento de arquivos não suportado neste navegador");
                 }
 
@@ -658,12 +671,10 @@
                 if (!linkCopiado) {
                     aviso.textContent = "A imagem está pronta. Copie o link da página antes de colá-lo na legenda.";
                 }
-
             } catch (erro) {
                 erroPreparacaoImagem = true;
                 mensagem.innerHTML = instrucoes;
                 aviso.textContent = "As instruções estão prontas. O compartilhamento de imagem pode não ser compatível com este navegador.";
-
             } finally {
                 preparacaoInstagramConcluida = true;
                 mostrarBotaoOkSePronto();
@@ -697,11 +708,15 @@
         }
 
         document.getElementById("instagramModal").addEventListener("click", (evento) => {
-            if (evento.target.id === "instagramModal") fecharPopupInstagram();
+            if (evento.target.id === "instagramModal") {
+                fecharPopupInstagram();
+            }
         });
 
         document.addEventListener("keydown", (evento) => {
-            if (evento.key === "Escape") fecharPopupInstagram();
+            if (evento.key === "Escape") {
+                fecharPopupInstagram();
+            }
         });
     </script>
 </body>
